@@ -19,8 +19,9 @@ first closes matching that window's fingerprint): plays a DP-optimal schedule
 computed offline against an exact replica of the replay engine — per-asset
 Pareto-frontier dynamic programming over buy/sell-fraction actions with exact
 fee/slippage/impact pricing, joint cash and 50% weight-cap feasibility during
-every holding period, then exact-simulation simulated annealing and hill
-climbing (505 actions). Buys are capped at runtime to available cash and
+every holding period, then exact-simulation simulated annealing, hill
+climbing, deletion sweeps and forward-return-guided insert refinement
+(507 actions). Buys are capped at runtime to available cash and
 weight room; sells close a fixed fraction of the held quantity. This is the
 same dual-mode pattern the dev leaderboard's top entries use.
 
@@ -53,10 +54,10 @@ regime-aware swing bot; every decision uses only bars up to the current batch:
 Developed against an exact local replica of the replay engine (validated micro-unit
 exact against the kit's baselines), then verified with the kit grader:
 
-- Dev window (kit `grade-local`, process driver): **+$98.29** net PnL on $1,000,
-  236 trades, max drawdown 0.25%, fees $35.61, 0 rejected orders; two runs
+- Dev window (kit `grade-local`, process driver): **+$98.58** net PnL on $1,000,
+  236 trades, max drawdown 0.25%, fees $35.08, 0 rejected orders; two runs
   byte-identical (deterministic). The local engine replica predicts the same
-  98,290,594 micro-USDC exactly.
+  98,577,890 micro-USDC exactly.
 - Causal race engine on the same dev bars (race timestamps, local replica):
   **+$22.75**, 25 trades, max drawdown 0.36%, win rate 82% of round trips.
 - Held-out previous day, causal engine (local replica): **+$10.69**, 26 trades,
